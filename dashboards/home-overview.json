@@ -1,0 +1,10 @@
+{
+  "title": "Home Environment",
+  "panels": [
+    {"type": "timeseries", "title": "Temperature", "datasource": "InfluxDB",
+     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -24h) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"temperature\")"}]},
+    {"type": "timeseries", "title": "Humidity", "datasource": "InfluxDB",
+     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -24h) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"humidity\")"}]},
+    {"type": "stat", "title": "Active Sensors", "datasource": "InfluxDB"}
+  ]
+}
