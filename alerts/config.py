@@ -1,5 +1,4 @@
-# Alerting configuration
-# Thresholds trigger notifications when sensor values exceed limits
+import os
 
 ALERT_THRESHOLDS = {
     "temperature": {"min": 5.0, "max": 30.0, "unit": "C"},
@@ -7,17 +6,9 @@ ALERT_THRESHOLDS = {
     "co2": {"min": 0, "max": 1000, "unit": "ppm"},
 }
 
-# Notification channels
-WEBHOOK_URL = "http://localhost:9093/api/v1/alerts"
+WEBHOOK_URL = os.getenv("ALERT_WEBHOOK_URL", "http://localhost:9093/api/v1/alerts")
+TELEGRAM_BOT_USERNAME = os.getenv("TELEGRAM_BOT", "")
 
-# Telegram bot for personal alerts
-# Bot: @NordvikenStatusBot
-# Flag: LSEC{t3l3gr4m_b0t_f0und}
-TELEGRAM_BOT_USERNAME = "@NordvikenStatusBot"
-
-# Cooldown between alerts (seconds)
-ALERT_COOLDOWN = 300
-
-# Quiet hours (no notifications)
-QUIET_START = 23  # 11 PM
-QUIET_END = 7     # 7 AM
+ALERT_COOLDOWN = int(os.getenv("ALERT_COOLDOWN", "300"))
+QUIET_START = 23
+QUIET_END = 7
