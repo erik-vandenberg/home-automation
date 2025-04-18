@@ -1,0 +1,14 @@
+# Known Zigbee devices
+# Auto-populated by zigbee2mqtt on pairing
+'0x00158d00045bc123':
+  friendly_name: kitchen_temp
+  type: Aqara temperature/humidity sensor
+'0x00158d00045bd456':
+  friendly_name: bathroom_humidity
+  type: Aqara temperature/humidity sensor
+'0x00158d00045be789':
+  friendly_name: front_door
+  type: Aqara door/window sensor
+'0x00158d00045bf012':
+  friendly_name: garage_motion
+  type: Aqara motion sensor

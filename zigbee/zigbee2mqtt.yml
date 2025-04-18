@@ -1,0 +1,18 @@
+# Zigbee2MQTT configuration
+homeassistant: false
+permit_join: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+  user: zigbee
+  password: zigbee_mqtt_pass
+serial:
+  port: /dev/ttyUSB0
+  adapter: zstack
+frontend:
+  port: 8080
+advanced:
+  pan_id: GENERATE
+  network_key: GENERATE
+  channel: 15
+  log_level: info
