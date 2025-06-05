@@ -1,10 +1,38 @@
 {
   "title": "Home Environment",
+  "refresh": "30s",
+  "time": {"from": "now-24h", "to": "now"},
   "panels": [
-    {"type": "timeseries", "title": "Temperature", "datasource": "InfluxDB",
-     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -24h) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"temperature\")"}]},
-    {"type": "timeseries", "title": "Humidity", "datasource": "InfluxDB",
-     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -24h) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"humidity\")"}]},
-    {"type": "stat", "title": "Active Sensors", "datasource": "InfluxDB"}
+    {
+      "type": "timeseries", "title": "Temperature (All Rooms)",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "datasource": "InfluxDB",
+      "fieldConfig": {"defaults": {"unit": "celsius", "thresholds": {"steps": [{"color": "blue", "value": 15}, {"color": "green", "value": 20}, {"color": "red", "value": 28}]}}},
+      "targets": [{"query": "from(bucket:\"sensors\") |> range(start: v.timeRangeStart) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"temperature\") |> aggregateWindow(every: 5m, fn: mean)"}]
+    },
+    {
+      "type": "timeseries", "title": "Humidity",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "datasource": "InfluxDB",
+      "targets": [{"query": "from(bucket:\"sensors\") |> range(start: v.timeRangeStart) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"humidity\") |> aggregateWindow(every: 5m, fn: mean)"}]
+    },
+    {
+      "type": "gauge", "title": "CO2 Level (Office)",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 8},
+      "datasource": "InfluxDB",
+      "fieldConfig": {"defaults": {"unit": "ppm", "max": 2000, "thresholds": {"steps": [{"color": "green", "value": 0}, {"color": "yellow", "value": 800}, {"color": "red", "value": 1200}]}}},
+      "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"environment\" and r._field == \"co2\") |> last()"}]
+    },
+    {
+      "type": "stat", "title": "Active Sensors",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 8},
+      "datasource": "InfluxDB"
+    },
+    {
+      "type": "table", "title": "Zigbee Device Status",
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 8},
+      "datasource": "InfluxDB",
+      "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -1h) |> filter(fn: (r) => r._measurement == \"zigbee\") |> last() |> group(columns: [\"device\"])"}]
+    }
   ]
 }
