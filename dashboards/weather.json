@@ -1,0 +1,14 @@
+{
+  "title": "Outdoor Weather Station",
+  "refresh": "5m",
+  "panels": [
+    {"type": "timeseries", "title": "Outdoor Temperature", "datasource": "InfluxDB",
+     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -7d) |> filter(fn: (r) => r._measurement == \"environment\" and r.location == \"outdoor\" and r._field == \"temp\")"}]},
+    {"type": "timeseries", "title": "Barometric Pressure", "datasource": "InfluxDB",
+     "fieldConfig": {"defaults": {"unit": "pressurehpa"}},
+     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -7d) |> filter(fn: (r) => r.location == \"outdoor\" and r._field == \"pressure\")"}]},
+    {"type": "gauge", "title": "Battery Voltage", "datasource": "InfluxDB",
+     "fieldConfig": {"defaults": {"unit": "volt", "min": 3.0, "max": 4.2}},
+     "targets": [{"query": "from(bucket:\"sensors\") |> range(start: -1h) |> filter(fn: (r) => r.location == \"outdoor\" and r._field == \"battery\") |> last()"}]}
+  ]
+}
